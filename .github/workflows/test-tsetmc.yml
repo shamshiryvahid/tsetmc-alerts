@@ -19,3 +19,14 @@ jobs:
 
       - name: Test with Foolad
         run: python tsetmc_filter.py فولاد --report-all
+      - name: Check TSETMC connectivity
+        if: always()
+        run: |
+          for url in \
+            'http://old.tsetmc.com/tsev2/data/Export-txt.aspx?t=i&a=1&b=0&i=46348559193224090' \
+            'https://old.tsetmc.com/tsev2/data/Export-txt.aspx?t=i&a=1&b=0&i=46348559193224090' \
+            'https://cdn.tsetmc.com/api/ClosingPrice/GetClosingPriceDailyList/46348559193224090/0'
+          do
+            echo "$url"
+            curl -sS -o /dev/null -w 'HTTP %{http_code}\n' --connect-timeout 5 --max-time 12 "$url" || true
+          done
