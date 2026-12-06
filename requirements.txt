@@ -1,0 +1,4 @@
+pytse-client==0.19.1
+pandas>=1.5,<3
+# Provides Asia/Tehran on systems without an IANA timezone database.
+tzdata
